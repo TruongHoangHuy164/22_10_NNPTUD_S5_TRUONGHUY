@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upload Demo - Home (B&W)</title>
+<style>
+:root{
+--bg: #ffffff;
+--panel: #f7f7f7;
+--text: #0b0b0b;
+--muted: #6b6b6b;
+--glass: rgba(0,0,0,0.06);
+--radius: 14px;
+--shadow: 0 8px 30px rgba(0,0,0,0.08);
+font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+background: linear-gradient(180deg,var(--bg),#f3f3f3);
+color:var(--text);
+-webkit-font-smoothing:antialiased;
+-moz-osx-font-smoothing:grayscale;
+display:flex;align-items:center;justify-content:center;padding:28px;
+}
+
+
+.container{
+width:100%;max-width:940px;background:linear-gradient(180deg,var(--panel),#fff);border-radius:var(--radius);box-shadow:var(--shadow);padding:44px;overflow:hidden;
+border:1px solid var(--glass);
+}
+
+
+.brand{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+.logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#000,#222);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:20px}
+h1{font-size:28px;letter-spacing:-0.4px}
+p.lead{color:var(--muted);margin-top:8px}
+
+
+.grid{display:grid;grid-template-columns:1fr 300px;gap:28px;margin-top:28px}
+
+
+.card{background:transparent;padding:22px;border-radius:12px;border:1px solid var(--glass)}
+
+
+.features{padding:18px;background:rgba(0,0,0,0.02);border-radius:10px}
+.features h3{margin-bottom:12px}
+ul{list-style:none}
+li{padding:10px 0;border-bottom:1px dashed rgba(0,0,0,0.04);color:var(--muted)}
+li:last-child{border-bottom:none}
+
+
+.actions{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.btn{display:inline-block;text-decoration:none;text-align:center;padding:12px 16px;border-radius:999px;border:1px solid rgba(0,0,0,0.08);background:transparent;color:var(--text);font-weight:600}
+.btn.primary{background:#000;color:#fff;border-color:transparent}
+.btn.ghost{background:transparent}
+.btn:hover{transform:translateY(-3px)}
+
+
+.meta{margin-top:20px;color:var(--muted);font-size:12px}
+
+
+@media (max-width:900px){.grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="brand">
+<div class="logo">U</div>
+<div>
+<h1>Upload Image Demo</h1>
+<p class="lead">Giao diện hiện đại trắng–đen — tối giản, dễ nhìn, chuẩn pro.</p>
+</div>
+</div>
+
+
+<div class="grid">
+<div class="card">
+<div class="features">
+<h3>✨ Tính năng</h3>
+<ul>
+<li>Upload avatar (yêu cầu JWT)</li>
+<li>Upload nhiều ảnh cùng lúc</li>
+<li>Preview ảnh trước khi upload</li>
+<li>Responsive — Mobile OK</li>
+<li>Thiết kế tối giản, dễ tích hợp</li>
+</ul>
+</div>
+
+
+<div style="margin-top:18px;color:var(--muted)">
+<strong>⚠️ Lưu ý:</strong> Bạn cần JWT Token để upload.
+</div>
+
+
+<div class="meta">Developed by Phan Quoc Khanh • © 2025</div>
+</div>
+
+
+<aside class="card" aria-label="actions">
+</html>

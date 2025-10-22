@@ -1,27 +1,40 @@
-var express = require("express");
+var express = require('express');
 var router = express.Router();
-let roleSchema = require("../schemas/roles");
+let roleSchema = require('../schemas/roles')
 
 /* GET users listing. */
-router.get("/", async function (req, res, next) {
-  let roles = await roleSchema.find({ isDeleted: false });
-  res.Response(true, roles);
+router.get('/', async function(req, res, next) {
+  let roles = await roleSchema.find({isDeleted:false});
+  res.send({
+    success:true,
+    data:roles
+  });
 });
-router.get("/:id", async function (req, res, next) {
+router.get('/:id', async function(req, res, next) {
   try {
     let role = await roleSchema.findById(req.params.id);
-    res.Response(true, role);
+    res.send({
+    success:true,
+    data:role
+  });
   } catch (error) {
-    res.Response(false, error, 404);
+    res.status(404).send({
+      success:false,
+      data:error
+    })
   }
+ 
 });
 
-router.post("/", async function (req, res, next) {
+router.post('/', async function(req, res, next) {
   let newRole = new roleSchema({
-    name: req.body.name,
-  });
+    name:req.body.name
+  })
   await newRole.save();
-  res.Response(true, newRole, 201);
+  res.send({
+      success:true,
+      data:newRole
+    })
 });
 
 module.exports = router;
